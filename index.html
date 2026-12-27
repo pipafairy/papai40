@@ -249,10 +249,10 @@ const ico=id=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="c
 const base=k=>k.replace('-antes','');
 const nameOf=k=>media[base(k)][0]+(k.endsWith('-antes')?' · Antes':'');
 const isVideo=k=>files[k].endsWith('.mp4');
-const path=k=>files[k];
+const path=k=>files[k]+(k==='turma-antes'?'?v=original550':'');
 const viewer=$('#viewer'),savebox=$('#savebox'),big=$('#big'),options=$('#options');
 let current='';
-const sizeMap={"tcc": [1280, 1600], "mural": [1536, 2048], "letreiro": [1526, 2048], "pai-tcc": [1280, 1600], "turma": [2336, 1752], "placa": [1440, 1920], "biblioteca": [1536, 2048], "selfie": [720, 960], "palco": [2688, 1512], "escola": [960, 1280], "vestibular": [2048, 2048], "anel-antes": [960, 1280], "sala": [1344, 756], "escadaria": [1440, 1920], "mesa": [1440, 1920], "turma-antes": [2336, 1752], "pescaria": [2048, 1536], "abraco": [2048, 1536], "vestibular-antes": [1201, 1200], "patio": [1440, 1920], "anel": [1817, 2272], "cantando": [2048, 1536]};
+const sizeMap={"tcc": [1280, 1600], "mural": [1536, 2048], "letreiro": [1526, 2048], "pai-tcc": [1280, 1600], "turma": [2336, 1752], "placa": [1440, 1920], "biblioteca": [1536, 2048], "selfie": [720, 960], "palco": [2688, 1512], "escola": [960, 1280], "vestibular": [2048, 2048], "anel-antes": [960, 1280], "sala": [1344, 756], "escadaria": [1440, 1920], "mesa": [1440, 1920], "turma-antes": [550, 400], "pescaria": [2048, 1536], "abraco": [2048, 1536], "vestibular-antes": [1201, 1200], "patio": [1440, 1920], "anel": [1817, 2272], "cantando": [2048, 1536]};
 const quiet=new Set(['turma','anel','escola','patio','mesa','placa','escadaria','selfie']);
 function frame(k){
  const box=make('div','frame'),img=make('img'),open=make('button','enlarge');
