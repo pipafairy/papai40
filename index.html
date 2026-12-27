@@ -41,9 +41,15 @@ p{max-width:57ch;text-wrap:pretty}
 .note{font-size:.9em;line-height:1.4;color:#46545e}
 .films .note{margin-top:7px}
 .film{position:relative}
-.play{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px}
-.play[hidden]{display:none}
-.play:after{content:"";display:block;width:34px;height:34px;border-radius:50%;background:#102234c9 url("data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 9L23 16L12 23Z' fill='white'/%3E%3C/svg%3E") no-repeat center / 30px;box-shadow:0 1px 6px #0002}
+.play,.sound{position:absolute;bottom:0;display:grid;place-items:center;min-width:46px;min-height:46px;padding:7px;color:white}
+.play{left:0}
+.sound{right:0}
+.play span,.sound span{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:20px;background:rgba(8,18,27,.74);font-size:.85rem;line-height:1;min-width:31px;height:31px}
+.play:not(.playing){inset:0;width:100%;height:100%}
+.play:not(.playing) span{padding:0 15px;height:39px}
+.sound[hidden]{display:none}
+.film svg{width:17px;height:17px;fill:currentColor}
+.film button:focus-visible{outline-offset:-4px;outline-color:white}
 video{aspect-ratio:16/9;object-fit:contain;background:var(--ink)}
 .angles{margin-top:16px}
 .angles p{margin-bottom:8px}
@@ -158,7 +164,7 @@ html:has(#viewer[open]){overflow:hidden}
 <footer><span>Porto Alegre · 27 de dezembro de 1986</span><a href="#inicio">Voltar ao início</a></footer>
 </div>
 
-<dialog id="viewer" aria-labelledby="viewer-title">
+<dialog id="viewer" aria-label="Fotografia ampliada">
 <div class="dialogHead"><span id="viewer-title"></span><button class="close" aria-label="Fechar foto">×</button></div>
 <img id="big" alt="">
 <div class="nav"><button id="prev" aria-label="Foto anterior">‹</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Próxima foto">›</button></div>
@@ -218,22 +224,60 @@ for(const el of $$('[data-photo]')){
  const k=el.dataset.photo;gallery.push(k);el.replaceWith(frame(k))
 }
 gallery.splice(gallery.indexOf('sala'),0,'vestibular');
-for(const el of $$('[data-clip]')){
- const k=el.dataset.clip, v=make('video');
- v.controls=false;v.setAttribute('controlslist','nodownload');v.playsInline=true;v.preload='metadata';v.defaultMuted=v.muted=k==='vestibular-video';
- v.poster='videos/'+k+'.jpg';v.src=path(k);v.setAttribute('aria-label',media[k][1]);
- v.addEventListener('play',()=>$$('video').forEach(o=>{if(o!==v)o.pause()}));
 
- const film=make('div','film'),play=make('button','play');
- play.setAttribute('aria-label','Reproduzir · '+media[k][1]);
- function rest(){v.controls=false;play.hidden=false}
+const players=[];
+const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const triangle=icon('M6 3L21 12 6 21Z'),pauseIcon=icon('M5 4h5v16H5zm9 0h5v16h-5z');
+const silent=icon('M2 9h4l6-5v16l-6-5H2zm13 0 1.5-1.5 3 3 3-3 1.5 1.5-3 3 3 3-1.5 1.5-3-3-3 3L15 15l3-3z');
+const aloud=icon('M2 9h4l6-5v16l-6-5H2zm13-2q6 5 0 10l-1-2q4-3 0-6zm3-3q9 8 0 16l-1.5-1.6q7.5-6.4 0-12.8z');
+for(const el of $$('[data-clip]')){
+ const k=el.dataset.clip, v=make('video'), film=make('div','film'),play=make('button','play'),sound=make('button','sound');
+ v.playsInline=true;v.preload='metadata';v.defaultMuted=v.muted=true;v.loop=true;
+ v.poster='videos/'+k+'.jpg';v.src=path(k);v.setAttribute('aria-label',media[k][1]);
+ let visible=false,stopped=false,blocked=false,attempt=0;
+ function update(){
+  const running=!v.paused;
+  play.classList.toggle('playing',running);
+  play.setAttribute('aria-label',(running?'Pausar':'Assistir')+' · '+media[k][0]);
+  play.innerHTML='<span>'+(running?pauseIcon:triangle+'Toque para assistir')+'</span>';
+  sound.hidden=!running;
+  sound.setAttribute('aria-label',v.muted?'Ativar som':'Desativar som');
+  sound.innerHTML='<span>'+(v.muted?silent:aloud)+'</span>'
+ }
+ function start(){
+  const token=++attempt;
+  v.play().catch(()=>{
+   if(token!==attempt)return;
+   blocked=true;update()
+  })
+ }
+ function sync(){
+  if(!visible||document.hidden||viewer.open){
+   attempt++;v.pause();v.muted=true;update();return
+  }
+  if(!blocked&&!stopped&&v.paused)start()
+ }
+ players.push(sync);
  play.onclick=()=>{
-  v.controls=true;play.hidden=true;
-  v.play().then(()=>v.focus({preventScroll:true})).catch(()=>{play.hidden=true;v.controls=true});
+  if(v.paused){blocked=stopped=false;start()}
+  else{stopped=true;attempt++;v.pause()}
  };
- v.addEventListener('ended',()=>{v.currentTime=0;rest()});
- film.append(v,play);el.replaceWith(film)
+ v.onclick=()=>play.click();
+ sound.onclick=()=>{
+  for(const o of $$('video'))if(o!==v)o.muted=true;
+  v.muted=!v.muted;update()
+ };
+ for(const event of ['play','playing','pause','volumechange'])v.addEventListener(event,update);
+ film.append(v,play,sound);el.replaceWith(film);update();
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+   visible=entry.intersectionRatio>=(visible ? .18 : .48);sync()
+  },{threshold:[0,.18,.48]}).observe(v)
+ }
 }
+function syncVideos(){players.forEach(sync=>sync())}
+document.addEventListener('visibilitychange',syncVideos);
+viewer.addEventListener('close',syncVideos);
 let subject='turma',version='antes';
 function compare(){
  const stage=$('#stage');stage.style.setProperty('--ar',({turma:'4 / 3',vestibular:'1',anel:'4 / 5'})[subject]);
@@ -251,11 +295,11 @@ function showPhoto(k,box){
  photos=k.endsWith('-antes')?[k,base(k)]:gallery;
  if(box.closest('#stage'))photos=[base(k)+'-antes',base(k)];
  position=photos.indexOf(k);renderPhoto();
- viewer.showModal()
+ viewer.showModal();syncVideos()
 }
 function renderPhoto(){
  const k=photos[position];big.src=path(k);big.alt=description(k);
- $('#viewer-title').textContent=nameOf(k)+(photos.length===2&&!k.endsWith('-antes')?' · Depois':'');
+ $('#viewer-title').textContent=photos.length===2?(position?'Depois':'Antes'):'';
  $('#count').textContent=(position+1)+' / '+photos.length;
 }
 function move(step){position=(position+step+photos.length)%photos.length;renderPhoto()}
