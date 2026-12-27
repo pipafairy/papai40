@@ -31,7 +31,7 @@ h2{font-size:clamp(1.23rem,2.4vw,1.65rem)}
 .relief{position:absolute;z-index:-1;right:-3%;top:-10px;width:40%;max-width:198px;pointer-events:none}
 p{max-width:57ch;text-wrap:pretty}
 .presente p+p{margin-top:.48em}
-.hero,.objects,.films,.city,.pair,.contacts,.finale,.end,.compare,.memories{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:var(--gap)}
+.hero,.objects,.films,.city,.pair,.contacts,.finale,.end,.memories{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:var(--gap)}
 .hero{gap:14px}
 .photo{width:100%;display:block;cursor:zoom-in;min-width:0;align-self:center}
 .objects{margin-top:8px}
@@ -54,16 +54,6 @@ video{aspect-ratio:16/9;object-fit:contain;background:var(--ink)}
 .angles{margin-top:16px}
 .angles p{margin-bottom:8px}
 .campus-intro{margin-bottom:12px}
-.compare{gap:7px}
-.choices,.swap{display:flex;gap:20px;align-items:center}
-.choices button,.swap button{position:relative;font-size:.85rem;line-height:1.2;color:#53616a;padding:11px 1px;min-width:42px}
-button[aria-pressed=true]{color:var(--rust);font-weight:700}
-button[aria-pressed=true]:after{content:"";position:absolute;bottom:5px;left:0;right:0;height:1px;background:currentColor}
-.swap{justify-content:center;gap:28px}
-#stage{display:grid;place-items:center;aspect-ratio:var(--ar);width:100%;margin:auto;max-height:68vh}
-#stage button{height:100%;min-height:0;position:relative}
-#stage img{position:absolute;inset:0;height:100%;object-fit:contain}
-.end{margin-top:6px}
 .dedication{font-size:clamp(1.18rem,2.2vw,1.6rem);line-height:1.23;margin-top:12px;max-width:35ch}
 .signature{margin-top:4px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.71rem;color:#46545e;padding:14px 0 calc(20px + env(safe-area-inset-bottom))}
@@ -73,7 +63,7 @@ footer a{text-underline-offset:3px}
 html:has(#viewer[open]){overflow:hidden}
 #viewer[open]{display:flex;flex-direction:column;align-items:center}
 .dialogHead,.nav{display:flex;align-items:center;width:100%;justify-content:space-between;padding:0 10px;font-size:.85rem}
-.dialogHead{padding-top:env(safe-area-inset-top);padding-left:18px}
+.dialogHead{justify-content:flex-end;padding-top:env(safe-area-inset-top);padding-left:18px}
 .nav{padding-bottom:env(safe-area-inset-bottom);font-variant-numeric:tabular-nums}
 #viewer button{width:46px;height:46px;line-height:1;font-size:1.5rem}
 #big{flex:1;min-height:0;object-fit:contain;touch-action:pan-y pinch-zoom}
@@ -91,7 +81,7 @@ html:has(#viewer[open]){overflow:hidden}
  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
  .appear{animation:arrive .64s cubic-bezier(.2,.72,.3,1) backwards}
  .signature.appear .heart path{stroke-dasharray:1;animation:draw 1.05s ease-in-out .32s backwards}
- #big,#stage .photo{animation:dissolve .24s ease-out}
+ #big{animation:dissolve .24s ease-out}
  .photo{transition:opacity .22s}
 }
 @media(hover:hover){.photo:hover{opacity:.91}}
@@ -139,17 +129,6 @@ html:has(#viewer[open]){overflow:hidden}
 <div data-photo="chale"></div><div data-photo="boteco"></div>
 </div>
 </div></section>
-<section class="block compare">
-<div><h2>Antes e depois</h2>
-<div class="choices" role="group" aria-label="Foto para comparar">
-<button data-subject="turma" aria-pressed="true">A turma</button>
-<button data-subject="vestibular" aria-pressed="false">O vestibular</button>
-<button data-subject="anel" aria-pressed="false">O anel</button>
-</div></div>
-<div class="interactive">
-<div id="stage" aria-live="polite"></div>
-<div class="swap" role="group" aria-label="Versão da foto"><button aria-pressed="true" data-version="antes">Antes</button><button aria-pressed="false" data-version="depois">Depois</button></div>
-</div></section>
 <section id="fim" class="block end" aria-label="Pietra e Milton">
 <div class="contacts" aria-label="Quando eu era criança">
 <div data-photo="cantando"></div><div data-photo="pescaria"></div><div data-photo="abraco"></div></div>
@@ -165,7 +144,7 @@ html:has(#viewer[open]){overflow:hidden}
 </div>
 
 <dialog id="viewer" aria-label="Fotografia ampliada">
-<div class="dialogHead"><span id="viewer-title"></span><button class="close" aria-label="Fechar foto">×</button></div>
+<div class="dialogHead"><button class="close" aria-label="Fechar foto">×</button></div>
 <img id="big" alt="">
 <div class="nav"><button id="prev" aria-label="Foto anterior">‹</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Próxima foto">›</button></div>
 </dialog>
@@ -193,14 +172,11 @@ tcc:['Nós dois no meu TCC','Pietra e Milton abraçados na apresentação do TCC
 'vestibular-video':['O vestibular','Recriação com IA do sorriso dos três depois da aprovação.'],
 clique:['A formatura','Recriação com IA da turma antes e depois do clique da foto.']
 };
-const files={"abraco":"fotos/abraco.png","anel-antes":"fotos/anel-antes.jpg","anel":"fotos/anel.jpg","biblioteca":"fotos/biblioteca.png","cantando":"fotos/cantando.png","escadaria":"fotos/escadaria.png","escola":"fotos/escola.png","letreiro":"fotos/letreiro.png","mesa":"fotos/mesa.png","mural":"fotos/mural.png","pai-tcc":"fotos/pai-tcc.png","palco":"fotos/palco.jpg","patio":"fotos/patio.png","pescaria":"fotos/pescaria.png","placa":"fotos/placa.png","sala":"fotos/sala.jpg","selfie":"fotos/selfie.png","tcc":"fotos/tcc.png","turma-antes":"fotos/turma-antes.jpg","turma":"fotos/turma.jpg","vestibular-antes":"fotos/vestibular-antes.jpg","vestibular":"fotos/vestibular.jpg","clique":"videos/clique.mp4","vestibular-video":"videos/vestibular-video.mp4"};
+const files={"abraco":"fotos/abraco.png","anel":"fotos/anel.jpg","biblioteca":"fotos/biblioteca.png","cantando":"fotos/cantando.png","escadaria":"fotos/escadaria.png","escola":"fotos/escola.png","letreiro":"fotos/letreiro.png","mesa":"fotos/mesa.png","mural":"fotos/mural.png","pai-tcc":"fotos/pai-tcc.png","palco":"fotos/palco.jpg","patio":"fotos/patio.png","pescaria":"fotos/pescaria.png","placa":"fotos/placa.png","sala":"fotos/sala.jpg","selfie":"fotos/selfie.png","tcc":"fotos/tcc.png","turma":"fotos/turma.jpg","vestibular":"fotos/vestibular.jpg","clique":"videos/clique.mp4","vestibular-video":"videos/vestibular-video.mp4"};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const make=(tag,c)=>{const e=document.createElement(tag);if(c)e.className=c;return e};
-const base=k=>k.replace('-antes','');
-const nameOf=k=>media[base(k)][0]+(k.endsWith('-antes')?' · Antes':'');
-
-const path=k=>files[k]+(k==='turma-antes'?'?v=original550':k==='clique'?'?v=528671ea':'');
-const sizeMap={"tcc": [1280, 1600], "mural": [1536, 2048], "letreiro": [1526, 2048], "pai-tcc": [1280, 1600], "turma": [2336, 1752], "placa": [1440, 1920], "biblioteca": [1536, 2048], "selfie": [720, 960], "palco": [2688, 1512], "escola": [960, 1280], "vestibular": [2048, 2048], "anel-antes": [960, 1280], "sala": [1344, 756], "escadaria": [1440, 1920], "mesa": [1440, 1920], "turma-antes": [550, 400], "pescaria": [2048, 1536], "abraco": [2048, 1536], "vestibular-antes": [1201, 1200], "patio": [1440, 1920], "anel": [1817, 2272], "cantando": [2048, 1536]};
+const path=k=>files[k]+(k==='clique'?'?v=528671ea':'');
+const sizeMap={"tcc":[1280,1600],"mural":[1536,2048],"letreiro":[1526,2048],"pai-tcc":[1280,1600],"turma":[2336,1752],"placa":[1440,1920],"biblioteca":[1536,2048],"selfie":[720,960],"palco":[2688,1512],"escola":[960,1280],"vestibular":[2048,2048],"sala":[1344,756],"escadaria":[1440,1920],"mesa":[1440,1920],"pescaria":[2048,1536],"abraco":[2048,1536],"patio":[1440,1920],"anel":[1817,2272],"cantando":[2048,1536]};
 
 for(const [id,name,alt,w,h] of [
  ['fonte','Porto Alegre','Fonte diante da fachada com relógio no centro de Porto Alegre.',1440,1799],
@@ -211,14 +187,14 @@ for(const [id,name,alt,w,h] of [
  files[id]='fotos/'+id+'.jpg';media[id]=[name,alt];sizeMap[id]=[w,h]
 }
 const viewer=$('#viewer'),big=$('#big'),gallery=[];
-const description=k=>media[base(k)][1]+(k.endsWith('-antes')?' Antes da restauração.':'');
+const description=k=>media[k][1];
 function frame(k){
  const box=make('button','photo'),img=make('img');
  [img.width,img.height]=sizeMap[k];img.alt=description(k);
  img.loading=k==='turma'?'eager':'lazy';
  if(k==='turma')img.fetchPriority='high';
  img.src=path(k);box.setAttribute('aria-label','Ampliar · '+description(k));box.setAttribute('aria-haspopup','dialog');
- box.onclick=()=>showPhoto(k,box);box.append(img);return box
+ box.onclick=()=>showPhoto(k);box.append(img);return box
 }
 for(const el of $$('[data-photo]')){
  const k=el.dataset.photo;gallery.push(k);el.replaceWith(frame(k))
@@ -278,31 +254,16 @@ for(const el of $$('[data-clip]')){
 function syncVideos(){players.forEach(sync=>sync())}
 document.addEventListener('visibilitychange',syncVideos);
 viewer.addEventListener('close',syncVideos);
-let subject='turma',version='antes';
-function compare(){
- const stage=$('#stage');stage.style.setProperty('--ar',({turma:'4 / 3',vestibular:'1',anel:'4 / 5'})[subject]);
- const box=frame(subject+(version==='antes'?'-antes':''));
- box.firstChild.loading='eager';stage.replaceChildren(box);
- for(const button of $$('[data-subject]'))button.setAttribute('aria-pressed',button.dataset.subject===subject);
- for(const button of $$('[data-version]'))button.setAttribute('aria-pressed',button.dataset.version===version)
-}
-for(const button of $$('[data-subject]'))button.onclick=()=>{subject=button.dataset.subject;compare()};
-for(const button of $$('[data-version]'))button.onclick=()=>{version=button.dataset.version;compare()};
-compare();
-
-let photos=[],position=0;
-function showPhoto(k,box){
- photos=k.endsWith('-antes')?[k,base(k)]:gallery;
- if(box.closest('#stage'))photos=[base(k)+'-antes',base(k)];
- position=photos.indexOf(k);renderPhoto();
+let position=0;
+function showPhoto(k){
+ position=gallery.indexOf(k);renderPhoto();
  viewer.showModal();syncVideos()
 }
 function renderPhoto(){
- const k=photos[position];big.src=path(k);big.alt=description(k);
- $('#viewer-title').textContent=photos.length===2?(position?'Depois':'Antes'):'';
- $('#count').textContent=(position+1)+' / '+photos.length;
+ const k=gallery[position];big.src=path(k);big.alt=description(k);
+ $('#count').textContent=(position+1)+' / '+gallery.length;
 }
-function move(step){position=(position+step+photos.length)%photos.length;renderPhoto()}
+function move(step){position=(position+step+gallery.length)%gallery.length;renderPhoto()}
 $('.close').onclick=()=>viewer.close();
 viewer.onclose=()=>big.removeAttribute('src');
 $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
@@ -320,7 +281,7 @@ if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-pr
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(isIntersecting){target.classList.add('appear');io.unobserve(target)}
  }),{rootMargin:'0px 0px -4% 0px'});
- $$('.intro,.hero .photo,.objects .photo,.angles .photo,.memories .photo,.end .photo,.films>div,.compare,.dedication,.signature').forEach(el=>io.observe(el))
+ $$('.intro,.hero .photo,.objects .photo,.angles .photo,.memories .photo,.end .photo,.films>div,.dedication,.signature').forEach(el=>io.observe(el))
 }
 </script>
 </body></html>
