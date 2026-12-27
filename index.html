@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9f7f2">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Milton Carlos Costantin · 40 anos de formado</title>
+<style>
+@font-face{font-family:Campus;src:url(fontes/Fraunces_400Regular.woff);font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/DMSans_400Regular.woff);font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/DMSans_700Bold.woff);font-weight:700;font-display:swap}
+:root{--p:#f9f7f2;--n:#162f43;--b:#924927;--l:#c3c6bf;--s:Campus,Georgia,serif;--g:clamp(18px,3vw,44px)}
+*{box-sizing:border-box}html{background:var(--p);color:var(--n);font-family:Texto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,figure{margin:0}body{font-size:1.125rem;line-height:1.5}button,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;background:none;border:none;padding:0}button,a,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #bf6b35;outline-offset:3px}svg,img,video{display:block}svg{flex:none}button svg,.btn svg{width:21px;height:21px}img,video{width:100%;height:auto}img{cursor:zoom-in;-webkit-touch-callout:default}p{max-width:48ch;text-wrap:pretty}
+h1,h2,h3{font-family:var(--s);font-weight:400;line-height:1.07;letter-spacing:-.045em}
+h1{font-size:clamp(3.7rem,6.3vw,5.48rem);line-height:1.01;letter-spacing:-.061em}
+h2{font-size:clamp(2rem,3.95vw,3.6rem)}
+h3{font-size:clamp(1.5rem,2.45vw,2.15rem)}
+.wrap{width:min(89%,1210px);margin:auto}
+footer,figcaption,.btn,.bar,.dialogHead{display:flex;align-items:center}
+footer,.bar,figcaption,.dialogHead{justify-content:space-between}
+.label,.eyebrow{font:700 .9rem/1.4 Texto,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:.8fr 1.2fr;gap:4.8%;padding:clamp(36px,4.1vw,65px) 0 clamp(32px,4.1vw,62px)}
+.intro{align-self:center;padding-bottom:6%;min-width:0}.eyebrow{color:var(--b);margin:0 0 22px}
+
+.relief{width:111%;max-width:none;margin:24px 0 -18px -6%;cursor:default}
+.frame{position:relative;overflow:hidden;background:#e7e3da}
+.frame img{object-fit:contain}.enlarge,.close{display:grid;place-items:center;min-width:44px;min-height:44px}
+.enlarge{background:#fcfaf4ed;position:absolute;right:12px;top:12px;border-radius:2px;color:var(--n)}
+.enlarge:hover,.enlarge:focus-visible{background:white}
+figcaption{padding-top:15px;gap:12px;flex-wrap:wrap}
+.cap{font:400 clamp(1.23rem,2vw,1.68rem)/1.22 var(--s);letter-spacing:-.032em}
+.btn{border:1px solid currentColor;border-radius:3px;justify-content:center;padding:0 18px;gap:9px;text-decoration:none;font-size:1rem;line-height:1.25;font-weight:700;min-height:48px}
+.btn.primary,.btn:hover{color:white;background:var(--n);border-color:var(--n)}
+.btn.primary:hover{background:#2c4f66}.btn:disabled{cursor:wait;opacity:.6}
+.block{border-top:1px solid var(--l);padding:clamp(40px,5vw,76px) 0}
+.heading{display:flex;gap:4.8%;align-items:center;justify-content:space-between;margin-bottom:32px}
+.heading p{width:46%;color:#394c59}
+.duo,.contacts,.allphotos{display:grid;gap:var(--g);grid-template-columns:1fr 1fr}
+.objects{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:start}
+.objects .frame img{aspect-ratio:4/5;object-fit:contain}.objects .frame{background:#e9e8e0}
+.info{font-size:1rem;color:#495964;margin:18px 0 0}
+.eyebrow.mini{margin:0 0 14px}
+.film{display:grid;grid-template-columns:.8fr 1.2fr;gap:4.8%;align-items:center}
+.film h2+p{margin-top:20px}.film .clip{margin-top:26px}
+.clip video{background:#141c21;aspect-ratio:16/9;object-fit:contain}.clip figcaption{font-size:1rem}
+.click{grid-template-columns:1.2fr .8fr}.click .story{grid-area:1/2}
+.click p{max-width:34ch}.click .clip{margin:0}
+.small{font-size:1rem;font-weight:400;color:#4c5a61}
+.campus{grid-template-columns:repeat(6,1fr);gap:32px 24px}
+.campus figure{grid-column:span 2}.campus figure:nth-child(n+4){grid-column:span 3}
+.campus .cap{font:400 1.125rem/1.3 Texto,Arial,sans-serif;letter-spacing:0}
+.campus .btn,.duo .btn{min-height:44px;padding:0 12px}
+.compare{display:grid;grid-template-columns: .8fr 1.2fr;gap:4.8%;align-items:center}
+.compare p{margin:14px 0 25px}
+.choices{display:flex;flex-wrap:wrap;gap:6px 20px}
+.choices button{min-height:46px;border-bottom:2px solid transparent;color:#465460;font-size:1.125rem}
+.choices button[aria-pressed=true]{color:var(--b);font-weight:700;border-color:currentColor}
+.swap{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;gap:0}
+.swap button{border:1px solid var(--n);font-weight:700;min-height:50px;font-size:1.125rem}.swap button+button{border-left:0}
+.swap button[aria-pressed=true]{background:var(--n);color:white}
+#stage img{height:min(41vw,552px);object-fit:contain}
+.end{padding-top:clamp(52px,6vw,86px);border-color:var(--n)}
+.contacts{grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.35vw,20px)}
+.contacts+.contacts{margin-top:clamp(8px,1.35vw,20px)}
+.contacts img{width:100%;height:auto;object-fit:contain}.contacts .frame{background:transparent}.touchTarget{position:absolute;bottom:0;right:0;width:44px;height:44px;opacity:0}.touchTarget:focus-visible{opacity:1;background:white}.touchTarget svg{margin:auto}
+.contacts .frame:focus-within .enlarge{display:grid}
+.finale{display:grid;grid-template-columns: .71fr 1fr;gap:clamp(12px,2vw,28px);align-items:end;margin:clamp(8px,1.35vw,20px) auto 0;width:85%}
+.dedication{font:400 clamp(1.75rem,3.45vw,3.1rem)/1.2 var(--s);letter-spacing:-.04em;margin:clamp(42px,6vw,84px) auto 0;text-align:center;max-width:30ch;text-wrap:balance}
+.signature{margin:24px auto 0;text-align:center;font-size:1.25rem}
+footer{border-top:1px solid var(--n);font-size:1rem;gap:10px;padding:24px 0 40px}footer a{padding:10px 0;text-underline-offset:4px}
+dialog{background:var(--p);color:var(--n);border:0;padding:24px;max-width:min(93%,480px);width:100%;max-height:94dvh;overflow:auto}dialog::backdrop{background:rgba(10,22,30,.84)}
+body:has(dialog[open]){overflow:hidden}
+.dialogHead{gap:8px;margin-bottom:12px}
+#viewer{width:100%;max-width:100%;height:100%;max-height:100%;background:#101f2b;color:white;padding:20px max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom))}
+#viewer[open]{display:grid;grid-template-rows:auto 1fr auto;gap:8px}#viewer img{height:100%;width:100%;object-fit:contain;cursor:default}
+#viewer .zoomBox{overflow:auto;min-height:0}#viewer.zoomed img{width:auto;height:auto;max-width:none}
+#viewer .bar{gap:8px;max-width:600px;width:100%;margin:6px auto}
+#viewer .btn{color:white}#viewer .btn:hover{background:#355069}
+#viewer .dialogHead{font-family:var(--s);font-size:1.25rem;margin:0}
+#savebox .btn{width:100%;margin-top:14px}#savebox h3{font-size:1.7rem}
+#savebox img{max-height:31dvh;object-fit:contain;cursor:default;margin:14px auto}
+#savebox[open]{z-index:5}
+#savebox p{font-size:1.075rem}
+[hidden]{display:none!important}
+@media(min-width:901px){
+ .objects{grid-template-columns:1fr .9fr .855fr;gap:3.5%}
+ .objects .frame img{aspect-ratio:auto}.objects .cap{font-size:1.24rem}
+ .objects .btn{min-height:44px;padding:0 12px}
+ .objectText{align-self:center;padding-right:5%}
+ .objectText p{margin-top:22px;max-width:30ch}
+}
+@media(max-width:1000px){.wrap{width:91%}.hero{gap:3.5%}h1{font-size:6.7vw}.campus{gap:24px 16px}.campus .btn{width:100%}}
+@media(max-width:900px){.objectText{grid-column:span 2}.objectText p{margin-top:12px}.intro{padding:0}.eyebrow{font-size:.8rem;letter-spacing:.09em;margin-bottom:14px}.relief{margin-top:10px}.film{grid-template-columns:1fr 1fr}.btn{padding:0 13px}.campus .cap{font-size:1.025rem}}
+@media(max-width:740px){
+ .wrap{width:calc(100% - 40px);max-width:570px}
+ .hero,.film,.compare,.click,.objects,.duo{display:block}
+ .hero{padding:30px 0 36px}.intro{position:relative;isolation:isolate;margin-bottom:26px}
+ h1{font-size:clamp(3.2rem,13vw,4.6rem);line-height:1.01}
+ .eyebrow{font-size:.86rem;letter-spacing:.105em;margin-bottom:16px}
+ 
+ .relief{position:absolute;z-index:-1;width:53%;right:-16px;top:5px;opacity:.48;margin:0;mask-image:linear-gradient(90deg,transparent 12%,black 67%);-webkit-mask-image:linear-gradient(90deg,transparent 12%,black 67%)}
+ figcaption{padding-top:12px;gap:10px}.cap{font-size:1.25rem}.btn{font-size:1rem;min-height:48px;padding:0 13px}
+ .heading{display:block;margin:0 0 22px}.heading p{width:auto;margin-top:14px}.block{padding:36px 0}
+ .objects figure,.duo figure+figure,.film .clip,.film>.photo,.compare .interactive{margin-top:24px}
+ .objects .frame img{aspect-ratio:auto}.film h2+p{margin-top:14px}.campus{grid-template-columns:1fr 1fr;gap:26px 14px}
+ .campus figure,.campus figure:nth-child(n+4){grid-column:span 1}.campus figure:last-child{grid-column:span 2}
+ .campus figure:not(:last-child) figcaption{padding-top:9px}
+ .campus figure{display:flex;flex-direction:column}.campus .btn{padding:0 6px;gap:6px}
+ .campus .enlarge{top:5px;right:5px;min-width:40px;min-height:40px}
+ .campus figure:last-child .btn{width:auto;padding:0 12px}
+ .compare p{margin-bottom:10px}#stage img{height:auto;aspect-ratio:var(--ar);object-fit:contain}
+ .choices{justify-content:space-between;gap:6px 10px}
+ .contacts,.contacts+.contacts{gap:6px}.contacts+.contacts,.finale{margin-top:6px}.finale{width:100%;gap:6px}
+ footer{flex-wrap:wrap;font-size:.93rem}.dedication{margin-top:34px;font-size:1.8rem}
+ .hero .enlarge,#stage .enlarge,.duo .enlarge,.film .enlarge{bottom:7px;right:7px;top:auto;background:#132939bf;color:white}
+ .hero .enlarge,#stage .enlarge{right:6px;bottom:6px}
+ .hero figcaption{flex-wrap:nowrap}
+ .hero figcaption .btn{flex:none}
+ .hero .relief{top:15px;opacity:.75}
+ .film .clip figcaption{gap:6px}
+ .film .clip figcaption .small{font-size:.93rem}
+ #viewer .btn{font-size:.95rem;padding:0 11px}
+}
+@media(max-width:375px){.wrap{width:calc(100% - 30px)}.btn{padding:0 9px}.cap{font-size:1.16rem}.campus .btn{font-size:.95rem}.relief{opacity:.26}.choices button{font-size:1.03rem}}
+.onlySave{justify-content:flex-end}
+.campus-intro{color:#394c59;margin-bottom:clamp(22px,3vw,32px);max-width:65ch}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes entrada{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+ @keyframes abrir{from{opacity:.45}to{opacity:1}}
+ .intro,.hero>.photo,.chegando{animation:entrada .42s ease-out}
+ dialog[open]{animation:abrir .2s ease-out}
+ button{transition:background-color .18s,color .18s,border-color .18s}
+}
+.presente{margin-top:22px;color:#344551;font-size:clamp(1.125rem,1.4vw,1.225rem);line-height:1.48}
+.presente p+p{margin-top:.7em}
+.hero .photo{align-self:center}
+@media(min-width:741px){.hero .intro{padding-bottom:0}.hero .relief{width:80%;margin:14px 0 -14px -4%}}
+@media(max-width:740px){.presente{margin-top:18px}.hero .btn{width:100%}}
+</style>
+</head>
+<body id="inicio">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<div class="wrap">
+<main>
+<section class="hero">
+<div class="intro">
+<div class="eyebrow">Milton Carlos Costantin</div>
+<h1>40 anos<br>de formado</h1>
+<div class="presente">
+<p>Pai, esse é um presente simples, mas de coração, pra comemorar esses 40 anos.</p>
+<p>Sempre admirei o seu esforço e a sua dedicação. Você me inspira e sei que inspira muita gente também.</p>
+<p>Tenho certeza de que seu legado vai ser lembrado pra sempre.</p>
+</div>
+<img class="relief" alt="" src="relevo.svg" width="530" height="160">
+</div>
+<div data-photo="turma"></div>
+</section>
+<section class="block objects">
+<div class="objectText"><div class="eyebrow mini">Porto Alegre</div><h2>27 de dezembro de 1986</h2>
+<p class="info">Toque nas fotos pra ampliar. Pra postar a da turma, toque em “Salvar foto” e escolha “Salvar com desfoque”.</p></div>
+<div data-photo="anel"></div><div data-photo="escola"></div>
+</section>
+<section class="block film">
+<div class="story"><h2>O vestibular</h2>
+<p>Tomei a liberdade de fazer dois vídeos com IA. Achei que você ia gostar de se ver nessa época de novo.</p>
+<div data-clip="vestibular-video"></div></div>
+<div data-photo="vestibular"></div>
+</section>
+<section class="block film click">
+<div class="story"><h2>A formatura</h2><p>Fiquei imaginando como foram os segundos antes e depois do clique.</p></div>
+<div data-clip="clique"></div>
+</section>
+<section class="block">
+<div class="heading"><h2>Outros ângulos</h2><p>Recriei com IA o que poderia ter ficado de fora das duas fotos.</p></div>
+<div class="duo"><div data-photo="sala"></div><div data-photo="palco"></div></div>
+</section>
+<section class="block">
+<p class="campus-intro">De volta à UFRGS pra comemorar os 80 anos do curso de Engenharia de Minas, em 2025.</p>
+<div class="allphotos campus">
+<div data-photo="patio"></div><div data-photo="mesa"></div><div data-photo="placa"></div><div data-photo="escadaria"></div><div data-photo="selfie"></div>
+</div></section>
+<section class="block compare">
+<div><h2>Antes e depois</h2><p>Escolha uma foto e toque em “Antes” ou “Depois” pra comparar.</p>
+<div class="choices" role="group" aria-label="Foto para comparar">
+<button data-subject="turma" aria-pressed="true">A turma</button>
+<button data-subject="vestibular" aria-pressed="false">O vestibular</button>
+<button data-subject="anel" aria-pressed="false">O anel</button>
+</div></div>
+<div class="interactive">
+<div id="stage" aria-live="polite"></div>
+<div class="swap" role="group" aria-label="Versão da foto"><button aria-pressed="true" data-version="antes">Antes</button><button aria-pressed="false" data-version="depois">Depois</button></div>
+</div></section>
+<section id="fim" class="block end" aria-label="Pietra e Milton">
+<div class="contacts" aria-label="Quando eu era criança">
+<div data-photo="cantando"></div><div data-photo="pescaria"></div><div data-photo="abraco"></div></div>
+<div class="contacts" aria-label="Visita à Belas Artes">
+<div data-photo="letreiro"></div><div data-photo="mural"></div><div data-photo="biblioteca"></div></div>
+<div class="finale" aria-label="O dia do meu TCC">
+<div data-photo="pai-tcc"></div><div data-photo="tcc"></div></div>
+<p class="dedication">Pai, na sua formatura eu ainda nem existia. Mas olha o tamanho do seu sorriso na minha!</p>
+<p class="signature">Tenho muito orgulho de você, pai. Parabéns de novo pelos 40 anos de formado!<br><br>Te amo,<br>Pietra</p>
+</section>
+</main>
+<footer><span>Porto Alegre · 27 de dezembro de 1986</span><a href="#inicio">Voltar ao início</a></footer>
+</div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+<div class="dialogHead"><span id="viewer-title"></span><button class="close" aria-label="Fechar foto"></button></div>
+<div class="zoomBox"><img id="big" alt=""></div>
+<div class="bar"><button class="btn" id="zoom">Ampliar</button><button class="btn" id="downloadBig">Salvar foto</button></div>
+</dialog>
+<dialog id="savebox" aria-labelledby="choice-title">
+<div class="dialogHead"><h3 id="choice-title">Salvar foto</h3><button class="close" aria-label="Fechar"></button></div>
+<div id="options"></div>
+</dialog>
+<script>
+const media={
+turma:['Foto da turma','A turma de Engenharia de Minas reunida na formatura, em frente à cortina.'],
+anel:['O anel de formatura','Anel com pedra azul e 27 Dez 1986 gravado por dentro.'],
+escola:['O brasão da Escola','Brasão da Escola de Engenharia da UFRGS junto à escada.'],
+vestibular:['O dia da aprovação','Os três sentados junto à árvore de Natal, na comemoração do vestibular.'],
+sala:['Na sala de casa','Recriação com IA da sala no dia da aprovação.'],
+palco:['No palco','Recriação com IA da turma ao lado da bandeira do Rio Grande do Sul.'],
+patio:['O pátio','Pátio da Escola de Engenharia em um dia de sol.'],
+mesa:['A escrivaninha','Escrivaninha de madeira com uma máquina de escrever.'],
+placa:['80 anos do curso','Placa comemorativa dos 80 anos do curso, de 1945 a 2025.'],
+escadaria:['O reencontro','Foto do grupo reunido na escadaria da Escola.'],
+selfie:['De volta à Escola','Milton na frente da Escola de Engenharia.'],
+cantando:['Cantando juntos','Pietra e o pai com os microfones.'],
+pescaria:['Na pescaria','Pietra e Milton na pescaria.'],
+abraco:['No barco','Pietra de colete azul abraçando o pai.'],
+letreiro:['Na Belas Artes','Milton e Pietra visitando a faculdade depois da aprovação dela.'],
+mural:['A visita à faculdade','Os dois em frente ao mural colorido da Belas Artes.'],
+biblioteca:['Na biblioteca','Pietra e o pai entre as estantes da biblioteca.'],
+'pai-tcc':['No dia do meu TCC','Milton sorrindo em frente aos painéis do TCC.'],
+tcc:['Nós dois no meu TCC','Pietra e Milton abraçados na apresentação do TCC.'],
+'vestibular-video':['O vestibular','Recriação com IA do sorriso dos três depois da aprovação.'],
+clique:['A formatura','Recriação com IA da turma antes e depois do clique da foto.']
+};
+const files={"abraco":"fotos/abraco.png","anel-antes":"fotos/anel-antes.jpg","anel":"fotos/anel.jpg","biblioteca":"fotos/biblioteca.png","cantando":"fotos/cantando.png","escadaria":"fotos/escadaria.png","escola":"fotos/escola.png","letreiro":"fotos/letreiro.png","mesa":"fotos/mesa.png","mural":"fotos/mural.png","pai-tcc":"fotos/pai-tcc.png","palco":"fotos/palco.jpg","patio":"fotos/patio.png","pescaria":"fotos/pescaria.png","placa":"fotos/placa.png","sala":"fotos/sala.jpg","selfie":"fotos/selfie.png","tcc":"fotos/tcc.png","turma-antes":"fotos/turma-antes.jpg","turma":"fotos/turma.jpg","vestibular-antes":"fotos/vestibular-antes.jpg","vestibular":"fotos/vestibular.jpg","clique":"videos/clique.mp4","vestibular-video":"videos/vestibular-video.mp4"};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const make=(tag,c)=>{const e=document.createElement(tag);if(c)e.className=c;return e};
+const ico=id=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><use href="#'+id+'"/></svg>';
+const base=k=>k.replace('-antes','');
+const nameOf=k=>media[base(k)][0]+(k.endsWith('-antes')?' · Antes':'');
+const isVideo=k=>files[k].endsWith('.mp4');
+const path=k=>files[k];
+const viewer=$('#viewer'),savebox=$('#savebox'),big=$('#big'),options=$('#options');
+let current='';
+const sizeMap={"tcc": [1280, 1600], "mural": [1536, 2048], "letreiro": [1526, 2048], "pai-tcc": [1280, 1600], "turma": [2336, 1752], "placa": [1440, 1920], "biblioteca": [1536, 2048], "selfie": [720, 960], "palco": [2688, 1512], "escola": [960, 1280], "vestibular": [2048, 2048], "anel-antes": [960, 1280], "sala": [1344, 756], "escadaria": [1440, 1920], "mesa": [1440, 1920], "turma-antes": [2336, 1752], "pescaria": [2048, 1536], "abraco": [2048, 1536], "vestibular-antes": [1201, 1200], "patio": [1440, 1920], "anel": [1817, 2272], "cantando": [2048, 1536]};
+const quiet=new Set(['turma','anel','escola','patio','mesa','placa','escadaria','selfie']);
+function frame(k){
+ const box=make('div','frame'),img=make('img'),open=make('button','enlarge');
+ [img.width,img.height]=sizeMap[k];
+ img.alt=media[base(k)][1]+(k.endsWith('-antes')?' Antes da restauração.':'');
+ img.loading=k==='turma'?'eager':'lazy';
+ if(k==='turma')img.fetchPriority='high';
+ img.src=path(k);img.onclick=()=>showPhoto(k);
+ open.setAttribute('aria-label','Ampliar · '+nameOf(k));open.innerHTML=ico('full');open.onclick=()=>showPhoto(k);
+ box.append(img,open);return box
+}
+function btnSave(k){
+ const b=make('button','btn'+(k==='turma'?' primary':''));
+ const text=isVideo(k)?'Salvar vídeo':'Salvar foto';
+ b.innerHTML=ico('download')+text;b.setAttribute('aria-label',text+' · '+nameOf(k));b.onclick=()=>save(k,b);return b
+}
+for(const el of $$('[data-photo]')){
+ const k=el.dataset.photo, fig=make('figure','photo'), family=!!el.closest('.end');
+ fig.append(frame(k));
+ if(!family){
+  const caption=make('figcaption'), title=make('span','cap');title.textContent=nameOf(k);
+  if(quiet.has(k))caption.classList.add('onlySave');else caption.append(title);
+  caption.append(btnSave(k));fig.append(caption)
+ }else{fig.querySelector('button').style.display='grid';fig.querySelector('button').className='touchTarget'}
+ el.replaceWith(fig);
+}
+for(const el of $$('[data-clip]')){
+ const k=el.dataset.clip, fig=make('figure','clip'),v=make('video'),cap=make('figcaption'),label=make('span','small');
+ v.controls=true;v.playsInline=true;v.preload='metadata';v.defaultMuted=v.muted=k==='vestibular-video';
+ v.src=path(k)+'#t=0.08';v.setAttribute('aria-label',media[k][1]);
+ v.addEventListener('play',()=>$$('video').forEach(o=>{if(o!==v)o.pause()}));
+ label.textContent='Recriação com IA · '+(k==='clique'?'10 s':'4 s');
+ cap.append(label,btnSave(k));fig.append(v,cap);el.replaceWith(fig)
+}
+let subject='turma',version='antes';
+function compare(){
+ const stage=$('#stage');stage.style.setProperty('--ar',({turma:'4 / 3',vestibular:'1',anel:'4 / 5'})[subject]);
+ const box=frame(subject+(version==='antes'?'-antes':''));
+ box.firstChild.loading='eager';stage.replaceChildren(box);
+ for(const button of $$('[data-subject]'))button.setAttribute('aria-pressed',button.dataset.subject===subject);
+ for(const button of $$('[data-version]'))button.setAttribute('aria-pressed',button.dataset.version===version)
+}
+for(const button of $$('[data-subject]'))button.onclick=()=>{subject=button.dataset.subject;compare()};
+for(const button of $$('[data-version]'))button.onclick=()=>{version=button.dataset.version;compare()};
+compare();
+if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+ const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){
+  observer.unobserve(e.target);
+  if(e.boundingClientRect.top>0)e.target.classList.add('chegando');
+ }});
+ for(const section of $$('.block'))observer.observe(section)
+}
+for(const b of $$('.close')){b.innerHTML=ico('x');b.onclick=()=>b.closest('dialog').close()}
+for(const d of [viewer,savebox]){
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+}
+function showPhoto(k){
+ current=k;viewer.classList.remove('zoomed');$('#zoom').textContent='Ampliar';
+ $('#viewer-title').textContent=quiet.has(base(k))?'Foto':nameOf(k);big.src=path(k);big.alt=media[base(k)][1];
+ 
+ viewer.showModal();$('.zoomBox').scrollTo(0,0)
+}
+viewer.onclose=()=>big.removeAttribute('src');
+$('#zoom').onclick=()=>{
+ const zoomed=viewer.classList.toggle('zoomed'),area=$('.zoomBox');
+ $('#zoom').textContent=zoomed?'Ver inteira':'Ampliar';
+ area.scrollTo(zoomed?(area.scrollWidth-area.clientWidth)/2:0,zoomed?(area.scrollHeight-area.clientHeight)*.3:0)
+};
+$('#downloadBig').onclick=e=>save(current,e.currentTarget);
+const faceLocations={
+ turma:[[382,159,34,41],[395,229,34,40],[547,159,37,45],[546,279,37,42],[678,235,35,42],[748,179,33,42],[842,235,36,43],[910,166,34,42],[1004,224,37,42]],
+ palco:[[660,202,19,24],[667,242,20,24],[759,199,21,25],[758,274,22,25],[841,246,21,24],[882,211,20,25],[942,245,20,25],[985,204,19,25],[1046,235,22,25]]
+};
+// Generate a separate full-resolution sharing copy locally. Never replace the supplied file.
+async function privateCopy(k){
+ const img=new Image();img.src=path(k);await img.decode();
+ const scale=img.naturalWidth/1120, canvas=make('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+ const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+ const small=make('canvas'),patch=make('canvas');
+ small.width=5;small.height=6;
+ const mini=small.getContext('2d'),blend=patch.getContext('2d');
+ for(const [x,y,a,b] of faceLocations[base(k)]){
+  const w=Math.round(a*scale*2.55),h=Math.round(b*scale*2.55),l=Math.round(x*scale-w/2),t=Math.round(y*scale-h/2);
+  patch.width=w;patch.height=h;
+  mini.imageSmoothingQuality='high';mini.drawImage(img,l,t,w,h,0,0,5,6);
+  blend.imageSmoothingEnabled=true;blend.drawImage(small,0,0,w,h);
+  blend.scale(w/2,h/2);blend.globalCompositeOperation='destination-in';
+  const g=blend.createRadialGradient(1,1,.58,1,1,1);g.addColorStop(0,'#000');g.addColorStop(.27,'#000');g.addColorStop(1,'transparent');
+  blend.fillStyle=g;blend.fillRect(0,0,2,2);ctx.drawImage(patch,l,t)
+ }
+ const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error()),'image/png'));
+ canvas.width=canvas.height=1;return blob
+}
+function panel(title,copy){
+ $('#choice-title').textContent=title;
+ const p=make('p');p.textContent=copy;options.replaceChildren(p);
+ if(!savebox.open)savebox.showModal()
+}
+function action(label,fn,primary=false){
+ const el=make('button','btn'+(primary?' primary':''));el.textContent=label;el.onclick=()=>fn(el);options.append(el);return el
+}
+let savedUrl;
+savebox.addEventListener('close',()=>{if(savedUrl){const prev=savedUrl;setTimeout(()=>URL.revokeObjectURL(prev),30000);savedUrl=null}});
+function dl(url,filename){
+ const a=make('a');a.download=filename;a.href=url;document.body.append(a);a.click();a.remove()
+}
+const handheld=()=>/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+async function getOriginal(k){
+ const response=await fetch(path(k));if(!response.ok)throw Error();return response.blob()
+}
+async function save(k,b){
+ if(faceLocations[base(k)]){
+  panel('Salvar foto','Na cópia para compartilhar, os três à esquerda ficam nítidos. Os outros nove rostos ficam desfocados.');
+  const preview=make('img');preview.alt='Prévia com desfoque';preview.hidden=true;options.append(preview);
+  const ready=action('Preparando a cópia…',()=>{},true);ready.disabled=true;
+  action('Salvar sem desfoque',button=>transfer(k,button));
+  try{
+   const blob=await privateCopy(k);
+   if(!savebox.open||!ready.isConnected)return;
+   savedUrl=URL.createObjectURL(blob);preview.src=savedUrl;preview.hidden=false;
+   ready.textContent='Salvar com desfoque';ready.disabled=false;ready.onclick=()=>transfer(k,ready,blob)
+  }catch(e){ready.textContent='Não foi possível criar a cópia'}
+ }else await transfer(k,b)
+}
+async function transfer(k,b,masked=null){
+ const video=isVideo(k),filename='Milton-'+(masked?k+'-desfoque.png':files[k].split('/').pop());
+ const url=masked?savedUrl:path(k);
+ if(!handheld()){
+   dl(url,filename);if(savebox.open)savebox.close();return
+ }
+ const title=video?'Salvar vídeo':'Salvar foto',prompt=video?'Toque em “Salvar Vídeo” no menu de compartilhamento.':'Toque em “Salvar Imagem” no menu de compartilhamento.';
+ b.disabled=true;b.setAttribute('aria-busy','true');
+ try{
+   const blob=masked||await getOriginal(k), file=new File([blob],filename,{type:blob.type||(video?'video/mp4':'image/jpeg')});
+   if(navigator.share&&navigator.canShare?.({files:[file]})){
+    const share=async()=>{try{await navigator.share({files:[file]});if(savebox.open)savebox.close()}catch(err){
+     if(err.name==='AbortError')return;
+     panel(title,prompt);action('Abrir compartilhamento',()=>navigator.share({files:[file]}).then(()=>savebox.close()).catch(e=>{if(e.name!=='AbortError')dl(url,filename)}),true);
+     action('Baixar arquivo',()=>dl(url,filename))}};
+    await share();return
+   }
+ }catch(e){}finally{b.disabled=false;b.removeAttribute('aria-busy')}
+ panel(title,video?'Baixe o vídeo e abra o arquivo no iPhone. No menu de compartilhar, escolha “Salvar Vídeo”.':'Segure o dedo sobre a imagem para salvá-la ou baixe o arquivo.');
+ if(!video){const im=make('img');im.src=url;im.alt=nameOf(k);options.append(im)}
+ action('Baixar arquivo',()=>dl(url,filename),true)
+}
+
+</script>
+</body></html>
