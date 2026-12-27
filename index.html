@@ -11,7 +11,7 @@
 @font-face{font-family:Texto;src:url(fontes/DMSans_400Regular.woff);font-display:swap}
 @font-face{font-family:Texto;src:url(fontes/DMSans_700Bold.woff);font-weight:700;font-display:swap}
 
-:root{--paper:#f9f7f2;--ink:#162f43;--rust:#924927;--line:#162f432b;--gap:clamp(6px,1.6vw,13px);--space:clamp(18px,3.4vw,34px)}
+:root{--paper:#f9f7f2;--ink:#162f43;--rust:#924927;--line:#162f432b;--gap:clamp(12px,3vw,21px);--space:clamp(18px,3.4vw,34px)}
 *{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink);font:100% Texto,Arial,sans-serif;-webkit-text-size-adjust:100%}
 body,p,h1,h2,figure{margin:0}
@@ -20,7 +20,7 @@ button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highli
 button{padding:0;border:0;background:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--rust);outline-offset:2px}
 img,video{display:block;width:100%;height:auto}
-.wrap{width:min(91%,1020px);margin:auto}
+.wrap{width:min(calc(100% - 28px),720px);margin:auto}
 main{padding-top:clamp(20px,4vw,45px)}
 .block,footer{border-top:1px solid var(--line);margin-top:var(--space);padding-top:var(--space)}
 h1,h2,.dedication{font-family:Campus,Georgia,serif;font-weight:400;letter-spacing:-.04em;line-height:1.13}
@@ -31,11 +31,11 @@ h2{font-size:clamp(1.23rem,2.4vw,1.65rem)}
 .relief{position:absolute;z-index:-1;right:-3%;top:-10px;width:40%;max-width:198px;pointer-events:none}
 p{max-width:57ch;text-wrap:pretty}
 .presente p+p{margin-top:.48em}
-.hero,.objects,.films,.city,.pair,.contacts,.finale,.end,.compare,.memories{display:grid;min-width:0;gap:var(--gap)}
+.hero,.objects,.films,.city,.pair,.contacts,.finale,.end,.compare,.memories{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:var(--gap)}
 .hero{gap:14px}
 .photo{width:100%;display:block;cursor:zoom-in;min-width:0;align-self:center}
-.objects{grid-template-columns:1.067fr 1fr;margin-top:6px}
-.date{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:.79rem;color:#46545e;margin-bottom:3px}
+.objects{margin-top:8px}
+.date{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:.79rem;color:#46545e;margin-bottom:3px}
 .films{gap:16px}
 .films h2{margin-bottom:8px}
 .note{font-size:.9em;line-height:1.4;color:#46545e}
@@ -47,10 +47,7 @@ p{max-width:57ch;text-wrap:pretty}
 video{aspect-ratio:16/9;object-fit:contain;background:var(--ink)}
 .angles{margin-top:16px}
 .angles p{margin-bottom:8px}
-.pair,.city{grid-template-columns:repeat(2,minmax(0,1fr))}
 .campus-intro{margin-bottom:12px}
-.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}
-.city{grid-template-columns:1.0667fr 1fr}
 .compare{gap:7px}
 .choices,.swap{display:flex;gap:20px;align-items:center}
 .choices button,.swap button{position:relative;font-size:.85rem;line-height:1.2;color:#53616a;padding:11px 1px;min-width:42px}
@@ -61,8 +58,6 @@ button[aria-pressed=true]:after{content:"";position:absolute;bottom:5px;left:0;r
 #stage button{height:100%;min-height:0;position:relative}
 #stage img{position:absolute;inset:0;height:100%;object-fit:contain}
 .end{margin-top:6px}
-.finale{grid-template-columns: .61fr 1fr;align-items:end}
-.finale .photo{align-self:end}
 .dedication{font-size:clamp(1.18rem,2.2vw,1.6rem);line-height:1.23;margin-top:12px;max-width:35ch}
 .signature{margin-top:4px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.71rem;color:#46545e;padding:14px 0 calc(20px + env(safe-area-inset-bottom))}
@@ -76,49 +71,20 @@ html:has(#viewer[open]){overflow:hidden}
 .nav{padding-bottom:env(safe-area-inset-bottom);font-variant-numeric:tabular-nums}
 #viewer button{width:46px;height:46px;line-height:1;font-size:1.5rem}
 #big{flex:1;min-height:0;object-fit:contain;touch-action:pan-y pinch-zoom}
+ .heart{display:inline-block;vertical-align:middle;color:var(--rust);margin:-3px 0 0 6px}
 @media(min-width:560px){
- .wrap{width:min(89%,660px)}
+ .wrap{width:min(89%,720px)}
+ .relief{top:-16px;right:0}
  .hero{gap:20px}
- .objects{grid-template-columns:1fr 1.067fr 1fr;align-items:center}
- .date{grid-column:1;display:grid;justify-content:start}
- .memories{grid-template-columns:1fr 1fr}
- .memories .contacts{grid-column:1/-1}
- .memories .pair{grid-column:1/-1;grid-template-columns:1fr 1fr}
- .city{grid-column:1/-1;grid-template-columns:1.067fr 1fr 1.067fr 1fr}
- .end{grid-template-columns:1fr 1fr}
- .end .contacts,.finale{grid-column:1/-1}
- .dedication,.signature{margin-top:12px}
-}
-@media(min-width:780px){
- .wrap{width:min(90%,1020px)}
- .opening{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:14px 4%;align-items:center}
- .hero{display:contents}
- .hero>.photo{grid-column:2;grid-row:1/3}
- h1{font-size:clamp(1.72rem,3.45vw,2.46rem)}
- .objects{margin-top:0;padding-top:10px;gap:6px;grid-template-columns:1fr .63fr .59fr}
- .relief{top:-15px;width:36%}
- .films{grid-template-columns:1fr 1fr;gap:var(--gap)}
- .angles{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--gap)}
- .angles p{margin-bottom:0}
- .memories{grid-template-columns:1.505fr 1fr}
- .memories .contacts{grid-column:1}
- .memories .pair{grid-column:2}
- .compare{grid-template-columns:1fr 1.55fr;align-items:center}
- .choices{margin-top:8px}
- .end{grid-template-columns:1fr 1fr;align-content:center;grid-template-rows:auto auto auto}
- .end .contacts{grid-column:1}
- .finale{grid-column:2;grid-row:1/3;align-self:end}
- .end{grid-template-columns:1fr 1.12fr}
- .end .contacts{align-self:center}
- .end .signature{align-self:start;margin-left:6%}
-
- .dedication{align-self:center}
+ .signature{margin-top:0}
 }
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
- @keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+ @keyframes arrive{from{opacity:.18;transform:translateY(12px)}to{opacity:1;transform:none}}
  @keyframes dissolve{from{opacity:.4}to{opacity:1}}
- .appear{animation:arrive .55s ease-out both}
+ @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ .appear{animation:arrive .64s cubic-bezier(.2,.72,.3,1) backwards}
+ .signature.appear .heart path{stroke-dasharray:1;animation:draw 1.05s ease-in-out .32s backwards}
  #big,#stage .photo{animation:dissolve .24s ease-out}
  .photo{transition:opacity .22s}
 }
@@ -186,7 +152,7 @@ html:has(#viewer[open]){overflow:hidden}
 <div class="finale" aria-label="O dia do meu TCC">
 <div data-photo="pai-tcc"></div><div data-photo="tcc"></div></div>
 <p class="dedication">Pai, na sua formatura eu ainda nem existia. Mas olha o tamanho do seu sorriso na minha!</p>
-<p class="signature">Tenho muito orgulho de você, pai. Parabéns de novo pelos 40 anos de formado!<br><br>Te amo,<br>Pietra</p>
+<p class="signature">Tenho muito orgulho de você, pai. Parabéns de novo pelos 40 anos de formado!<br><br>Te amo,<br>Pietra<svg class="heart" width="24" height="22" viewBox="0 0 28 26" aria-hidden="true"><path d="M15 23C10 18 1 13 2 6Q4 -2 13 9C15 5 23 -1 25 5C28 12 17 20 13 24" pathLength="1" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
 </section>
 </main>
 <footer><span>Porto Alegre · 27 de dezembro de 1986</span><a href="#inicio">Voltar ao início</a></footer>
@@ -309,8 +275,8 @@ big.ontouchend=e=>{
 if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches){
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(isIntersecting){target.classList.add('appear');io.unobserve(target)}
- }),{rootMargin:'30px'});
- $$('.opening,.films>div,.angles,.memories>div,.compare,.end>div,.dedication').forEach(el=>io.observe(el))
+ }),{rootMargin:'0px 0px -4% 0px'});
+ $$('.intro,.hero .photo,.objects .photo,.angles .photo,.memories .photo,.end .photo,.films>div,.compare,.dedication,.signature').forEach(el=>io.observe(el))
 }
 </script>
 </body></html>
